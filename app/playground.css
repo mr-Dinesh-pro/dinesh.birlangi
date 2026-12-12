@@ -1,0 +1,81 @@
+/* Skills uses its own monochrome stage, within the shared MacBook chrome. */
+.chapter-body.chapter-body-5 {
+ display:grid;position:relative;isolation:isolate;
+ grid-template:1fr / minmax(0,.77fr) minmax(0,1.23fr);
+ align-items:center;gap:clamp(14px,3.5vw,58px);
+ padding:clamp(17px,4.5vw,70px);
+ background:radial-gradient(ellipse at 77% 88%,#272a35 0%,#17181f 41%,#0f1014 90%);
+}
+.chapter-body-5 > .chapter-copy,.chapter-body-5 > .scatter-toolbox{position:relative;z-index:1}
+.chapter-body-5 .chapter-copy h2{max-width:8.6ch;font-size:clamp(33px,5.5vw,85px);line-height:.98}
+.chapter-body-5 .scatter-toolbox{align-self:center;min-width:0;gap:7px}
+.chapter-body-5 .scatter-well{padding:10px;border-radius:15px;border:1px solid #cfd3e14d;background:linear-gradient(142deg,#272930ed,#15161bee);box-shadow:0 16px 36px #0005}
+.scatter-well .toolbox-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.scatter-well .toolbox-bar h3{font:600 .875rem/1.2 var(--mono);color:#f4f4f6}
+.chapter-body-5 .scatter-well .toolbox-bar button{
+ border:1px solid #cbd1e366;border-radius:8px;background:#2b2d35;color:#f8f8fa;
+ min-height:36px;padding:5px 10px;font-size:.875rem
+}
+.chapter-body-5 .scatter-well .toolbox-bar button:hover:not(:disabled){background:#e8e9ec;color:#16171a}
+.scatter-well .toolbox-bar button:disabled{opacity:.48}
+.scatter-field{
+ position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;justify-content:center;
+ gap:7px;padding:13px 8px;height:clamp(205px,34svh,322px);box-sizing:border-box;overflow:hidden;
+ touch-action:pan-y pinch-zoom;border:1px solid #d6dbed29;border-radius:10px;
+ background:radial-gradient(circle,#d0d8ee45 1px,transparent 1.25px) 0 0/20px 20px,linear-gradient(0deg,#262b39,#101116 35%);
+}
+.scatter-slot{position:relative;display:flex;pointer-events:none;max-width:100%}
+.scatter-slot[data-airborne]{z-index:3}
+.chapter-body-5 .scatter-field .scatter-slot[data-airborne] .scatter-chip{box-shadow:0 8px 15px #0009,0 0 0 1px #e6e9ff98}
+.chapter-body-5 .scatter-field .scatter-chip{
+ border:1px solid #fff9;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ min-height:33px;max-width:100%;padding:5px 8px;pointer-events:auto;cursor:pointer;
+ background:#f2f2f4;color:#14151b;border-radius:7px;font-size:.84rem;font-weight:600;line-height:1;white-space:nowrap;
+ box-shadow:0 5px 10px #0008;position:relative;user-select:none;
+ transition:transform .34s cubic-bezier(.22,.8,.26,1),box-shadow .16s;
+ animation:gravity-chip-in .29s calc(var(--chip-index)*.013s) both;
+}
+@keyframes gravity-chip-in{from{opacity:0;translate:0 -7px}to{opacity:1;translate:0 0}}
+.chapter-body-5 .scatter-field[data-scattered=true] .scatter-chip{transition:none}
+.chapter-body-5 .scatter-chip svg{width:15px;height:15px;flex:none;color:var(--tool-color)}
+.chapter-body-5 .scatter-chip:focus-visible,.chapter-body-5 .scatter-well .toolbox-bar button:focus-visible{z-index:2;outline:2px solid #a9c7ff;outline-offset:2px}
+.chapter-body-5 .scatter-toolbox .play-help{margin:0;color:#c8cbd4;line-height:1.32;font-size:.81rem}
+@media(max-width:640px) and (orientation:portrait){
+ .chapter-body.chapter-body-5{grid-template:auto auto / minmax(0,1fr);align-content:center;gap:11px;padding:13px}
+ .chapter-body-5 .chapter-copy h2{max-width:none;font-size:clamp(32px,8vw,48px)}
+ .scatter-field{padding:9px 5px;gap:5px;height:clamp(176px,34svh,270px)}
+ .chapter-body-5 .scatter-field .scatter-chip{min-height:28px;padding:4px 6px;font-size:.73rem;gap:4px}
+ .chapter-body-5 .scatter-chip svg{width:13px;height:13px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .chapter-body.chapter-body-5{gap:12px;padding:8px 14px}
+ .chapter-body-5 .chapter-copy h2{font-size:clamp(26px,5vw,51px)}
+ .chapter-body-5 .scatter-well{padding:6px}
+ .scatter-field{height:clamp(102px,35svh,168px);padding:5px;gap:4px}
+ .chapter-body-5 .scatter-field .scatter-chip{font-size:.7rem;min-height:24px;padding:3px 5px}
+ .chapter-body-5 .scatter-chip svg{width:12px;height:12px}
+ .chapter-body-5 .scatter-well .toolbox-bar button{min-height:30px}
+}
+@media(prefers-reduced-motion:reduce){
+ .chapter-body-5 .scatter-field .scatter-chip{transition:none;animation:none}
+}
+.chapter-body-5 .scatter-field .scatter-chip:hover,.chapter-body-5 .scatter-field .scatter-chip:focus-visible{
+ background:#fff;color:#14151b;border-color:#fff;box-shadow:0 5px 12px #000a,0 0 0 1px #fff5;
+}
+.chapter-body-5 .scatter-field .scatter-slot:nth-child(4n) .scatter-chip{
+ background:#212228;color:#fff;border-color:#f3f4fa65;
+}
+.chapter-body-5 .scatter-field .scatter-slot:nth-child(4n) .scatter-chip:hover,
+.chapter-body-5 .scatter-field .scatter-slot:nth-child(4n) .scatter-chip:focus-visible{
+ background:#35363b;color:#fff;border-color:#f3f4facc;
+}
+.chapter-body-5 .scatter-slot:nth-child(4n) .scatter-chip svg{color:#fff}
+.chapter-body-5 .scatter-slot:last-child .scatter-chip svg{color:#ef8b6e}
+@media(max-width:360px) and (orientation:portrait){
+ .chapter-body.chapter-body-5{padding:11px;gap:8px}
+ .chapter-body-5 .scatter-well{padding:7px}
+ .chapter-body-5 .scatter-well .toolbox-bar h3{font-size:.74rem;letter-spacing:0}
+ .chapter-body-5 .scatter-well .toolbox-bar button{padding-inline:8px}
+ .scatter-field{height:clamp(225px,40svh,260px);padding:7px 4px;gap:4px}
+ .chapter-body-5 .scatter-field .scatter-chip{min-height:26px;padding:4px 5px;font-size:.7rem}
+}

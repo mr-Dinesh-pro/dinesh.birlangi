@@ -1,0 +1,32 @@
+/* Keep the MacBook bezel and titlebar still. Only the paper inside the screen changes. */
+.shared-shell .mac-lid{animation:none;background:#171920}
+.chapter-bay{position:relative;isolation:isolate;flex:1 1 0;min-height:0;overflow:hidden;background:#171920}
+.chapter-layer{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;isolation:isolate;background:linear-gradient(126deg,#2c2e3b,#191b24 46%,#14151d)}
+.chapter-layer:not([data-exiting=true]){z-index:2}.chapter-layer[data-exiting=true]{z-index:1;pointer-events:none}
+.chapter-layer.chapter-6{background:radial-gradient(ellipse at 50% 65%,#29263b,#171920 66%,#14151d)}
+.shared-shell.active-6 .contact-mascot{z-index:7}
+@media(max-width:640px){.shared-shell.active-6 .contact-mascot{top:46px;width:61px;height:39px}}
+@media(max-height:520px) and (orientation:landscape){.shared-shell.active-6 .contact-mascot{top:40px;width:52px;height:35px;right:8%;left:auto;transform:none}}
+
+/* The portrait has its own absolutely positioned area, never an implicit grid cell. */
+.chapter-body.chapter-body-1{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;overflow:hidden;isolation:isolate}
+.chapter-body-1 .chapter-copy{position:relative;width:min(56%,565px);z-index:3}
+.about-portrait-frame{position:absolute;inset:1% 2.5% 0 39%;z-index:1;min-width:0;min-height:0;pointer-events:auto}
+.chapter-body-1 .about-portrait-frame .color-reveal{position:relative;inset:auto;display:block;grid-area:auto;align-self:auto;margin:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;min-width:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.about-portrait-frame .color-reveal>img,.about-portrait-frame .color-reveal>canvas{object-fit:contain;object-position:center bottom}
+.chapter-body-1 .about-portrait-frame .color-reveal .portrait-base{opacity:.96;filter:grayscale(1) brightness(1.04)}
+.chapter-body-1 .about-portrait-frame .color-reveal:after{background:linear-gradient(90deg,#171920a9,transparent 27%),linear-gradient(0deg,#17192084,transparent 21%)}
+@media(max-width:640px){
+ .chapter-body.chapter-body-1{align-items:flex-end;padding:13px 13px 18px}
+ .chapter-body-1 .chapter-copy{width:min(100%,385px);align-self:auto;grid-area:auto}
+ .chapter-body-1 .chapter-copy h2{max-width:14ch}
+ .about-portrait-frame{inset:2% 1.5% min(64px,14%) 1.5%}
+ .chapter-body-1 .about-portrait-frame .color-reveal:after{background:linear-gradient(0deg,#181a2477,transparent 35%)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .chapter-body.chapter-body-1{align-items:center}
+ .chapter-body-1 .chapter-copy{width:54%;padding:5px 9px}
+ .about-portrait-frame{inset:0 2% 0 47%}
+}
+
+.chapter-body-1 .about-portrait-frame .color-reveal:after{mask-image:linear-gradient(90deg,transparent,#000 13%,#000 93%,transparent)}

@@ -1,0 +1,113 @@
+/* Keep the desktop MacBook intact. Fit the same frame and controls to the phone. */
+@media (max-width:640px), (max-width:950px) and (orientation:landscape) and (max-height:520px){
+ .rev .stage{
+  --safe-top:max(4px,env(safe-area-inset-top,0px));
+  --safe-bottom:max(4px,env(safe-area-inset-bottom,0px));
+  --safe-side:max(3px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  width:calc(100% - var(--safe-side) * 2);
+  top:var(--safe-top);height:calc(100svh - var(--safe-top) - var(--safe-bottom));
+ }
+ .rev .mac-shell{width:calc(100% - 12px);height:100%}
+ .rev .topbar,.rev .bottombar{padding-inline:8px;gap:4px}
+ .rev .topbar button,.rev .view-switch button,.rev .view-switch button[aria-label$="chapter"],.rev .mobile-chapters{min-height:44px}
+ .rev .view-switch button[aria-label$="chapter"],.rev .view-switch button:last-child{min-width:44px}
+ .rev .bottombar{min-height:44px}
+ .mobile-chapters{font:600 .78rem/1.15 system-ui;letter-spacing:.01em}
+ .rev .window-body{overscroll-behavior-x:none}
+ .rev .chapter-body-3{overflow:clip}
+ .workfolio{contain:layout paint;min-height:0}
+ .file-ribbon{overflow:clip;min-height:0}
+ .folio-copy h3{overflow-wrap:anywhere}
+ .folio-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .chapter-6 .contact-form:not([open]) > form{display:none}
+ .chapter-6 .contact-form summary{width:max-content;max-width:100%;margin:auto;min-height:44px;padding:12px 9px;line-height:1.25}
+ .chapter-6 .contact-form form button,.chapter-6 .close-book{min-height:44px}
+ .chapter-6 .contact-form input,.chapter-6 .contact-form textarea{min-width:0;min-height:36px;font-size:16px}
+ .chapter-6 .contact-form textarea{resize:vertical}
+ .chapter-6 .contact-form form{margin-top:0}
+ .project-dialog{max-height:calc(100svh - max(12px,env(safe-area-inset-top,0px)) - max(12px,env(safe-area-inset-bottom,0px)))}
+}
+@media(max-width:640px) and (orientation:portrait){
+ .rev .stage{--toprail:53px;--bottomrail:54px;border-radius:15px}
+ .rev .topbar,.rev .bottombar{padding-inline:7px}
+ .rev .topbar{top:3px;grid-template-columns:minmax(0,1fr) auto}
+ .rev .topbar nav,.rev .top-actions,.rev .view-switch{gap:3px}
+ .rev .topbar button{padding-inline:8px}
+ .rev .topbar .icon{min-width:37px}
+ .rev .topbar .wordmark{display:none}
+ .rev .bottombar{bottom:4px;grid-template-columns:minmax(0,1fr) auto}
+ .rev .mobile-chapters{padding-inline:8px 4px}
+ .rev .chapter-copy .role,.rev .chapter-copy .body-copy{font-size:clamp(.9rem,3.9vw,1rem)}
+ .rev .chapter-body-0 .hero-portrait{margin:8px 8px 0}
+ .rev .chapter-body-2{gap:8px}
+ .degree-card{height:auto;flex-grow:1;min-height:clamp(147px,31svh,285px)}
+ .chapter-body-2 .edu-summary p{font-size:.86rem}
+ .chapter-body-2 .edu-summary small,.degree-card figcaption span{font-size:.73rem}
+ .rev .lab-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .rev .lab-controls button{min-height:40px;padding:4px 6px;font-size:.74rem;line-height:1.16}
+ .rev .computer-lab{height:auto;min-height:0;flex:1 0 auto;grid-template-rows:auto minmax(65px,1fr) auto auto}
+ .rev .computer-lab[data-step="3"]{min-height:0;grid-template-rows:auto minmax(91px,1fr) auto auto}
+ .rev .lab-description{font-size:.78rem;margin-top:4px}
+ .rev .edit-controls button{min-height:34px}
+ .rev .edit-controls input{min-height:27px}
+ .folio-nav button,.folio-nav select,.folder-controls.gallery-controls button{min-height:44px}
+ .folio-nav .folio-arrow,.folder-controls.gallery-controls button:not(.folder-current){min-width:39px}
+ .folder-controls .gallery-current{width:min(43vw,204px)}
+ .folder-file-caption strong{font-size:clamp(.86rem,4.2vw,1.05rem)}
+ .rev .chapter-body.chapter-body-6{padding:clamp(13px,3vw,22px);align-content:center}
+ .chapter-6 .chapter-copy h2{font-size:clamp(32px,8vw,55px);line-height:1;white-space:normal}
+ .chapter-6 .chapter-copy .body-copy{margin:8px auto 9px}
+ .chapter-6 .contact-links.contact-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:10px auto 0;padding:5px;border-radius:13px}
+ .chapter-6 .contact-dock :is(a,button){min-height:56px;min-width:0;font-size:.68rem;padding-inline:5px!important}
+ .chapter-6 .contact-form{margin:4px auto 0}
+ .chapter-6 .close-book{margin-top:3px}
+ .rev .shared-shell.active-6 .contact-mascot{top:max(42px,calc(50% - 150px));width:58px;height:39px}
+ .rev .shared-shell.active-6:has(.contact-form[open]) .contact-mascot{top:41px;right:12px;left:auto;transform:none;width:36px;height:26px}
+ .rev .chapter-body.chapter-body-6:has(.contact-form[open]){align-content:start}
+}
+@media (max-width:640px) and (max-height:640px) and (orientation:portrait){
+ .rev .chapter-body .chapter-copy>.kicker{margin-bottom:5px}
+ .rev .chapter-body .chapter-copy h2{font-size:clamp(28px,8vw,37px)}
+ .rev .chapter-body-7 .chapter-copy p,.rev .chapter-body-8 .chapter-copy p{margin-block:5px}
+ .rev .chapter-body-6:has(.contact-form[open]) .chapter-copy :is(.kicker,.body-copy){display:none}
+ .rev .chapter-body-6:has(.contact-form[open]) .chapter-copy h2{font-size:clamp(25px,7.35vw,38px)}
+ .rev .chapter-body-6:has(.contact-form[open]) .contact-links.contact-dock{margin-top:7px}
+ .rev .chapter-body-6 .contact-form label{font-size:.82rem}
+ .rev .chapter-body-6 .contact-form textarea{height:48px}
+}
+@media(max-width:950px) and (max-height:520px) and (orientation:landscape){
+ .rev .stage{--toprail:49px;--bottomrail:49px}
+ .rev .topbar{top:1px}.rev .bottombar{bottom:1px}
+ .rev .chapter-body-2{padding:clamp(8px,2.5svh,15px) 19px;gap:15px;grid-template-rows:minmax(0,1fr)}
+ .rev .chapter-body-2 .degree-card{min-height:0;height:100%;min-width:0;align-self:stretch}
+ .chapter-body-2 .chapter-copy h2{font-size:clamp(26px,8.3svh,41px);line-height:1.02}
+ .chapter-body-2 .chapter-copy .kicker{margin-bottom:5px}
+ .chapter-body-2 .edu-summary{margin-top:7px;gap:3px}.chapter-body-2 .edu-summary p{font-size:clamp(.8rem,3.45svh,1rem);margin:0}
+ .chapter-body-2 .edu-summary .script-note{font-size:clamp(17px,5.4svh,25px)}
+ .rev .workfolio{padding:5px 12px;gap:5px}
+ .folio-title h2{font-size:clamp(25px,7.5svh,33px)}
+ .folio-file[data-current=true] .folio-copy{padding:5px 9px 26px}
+ .folio-nav button,.folio-nav select,.folder-controls.gallery-controls button{min-height:38px}
+ .rev .chapter-body.chapter-body-6{padding:8px clamp(12px,3vw,32px);align-content:center;text-align:left}
+ .chapter-6 .chapter-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);grid-template-areas:"label dock" "title dock" "blurb details" "close details";align-items:center;gap:4px 14px;max-width:760px}
+ .chapter-6 .chapter-copy .kicker{grid-area:label;margin:0}
+ .chapter-6 .chapter-copy h2{grid-area:title;font-size:clamp(29px,8svh,44px);margin:0;line-height:1}
+ .chapter-6 .body-copy{grid-area:blurb;margin:0;font-size:.875rem}
+ .chapter-6 .contact-links.contact-dock{grid-area:dock;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;max-width:100%;margin:0;padding:4px}
+ .chapter-6 .contact-dock :is(a,button){min-height:48px;min-width:0;font-size:.65rem;padding-inline:4px!important}
+ .chapter-6 .dock-icon{width:26px;height:26px}.chapter-6 .dock-icon svg{width:16px;height:16px}
+ .chapter-6 .contact-form{grid-area:details;width:100%;margin:0}
+ .chapter-6 .close-book{grid-area:close;justify-self:start;margin:1px 0 0}
+ .rev .shared-shell.active-6 .contact-mascot{top:39px;right:14px;width:41px;height:28px}
+ .chapter-6 .chapter-copy:has(.contact-form[open]){grid-template-areas:"label details" "title details" "dock details" "close details"}
+ .chapter-6 .chapter-copy:has(.contact-form[open]) .body-copy{display:none}
+ .chapter-6 .contact-form[open] textarea{height:44px}
+ .chapter-6 .contact-form[open] label{font-size:.75rem}
+ .chapter-6 .contact-form[open] summary{min-height:35px;padding-block:7px}
+ .rev .shared-shell.active-6:has(.contact-form[open]) .contact-mascot{display:none}
+}
+@media(max-width:400px) and (max-height:640px) and (orientation:portrait){
+ /* The timeline gives its own explanation; don't spend a second block of height repeating it. */
+ .rev :is(.chapter-body-7,.chapter-body-8):has(.computer-lab[data-step="3"]) .chapter-copy .body-copy{display:none}
+ .rev .chapter-body-6:has(.contact-form[open]){padding-block:10px}
+}

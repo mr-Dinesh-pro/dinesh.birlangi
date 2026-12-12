@@ -1,0 +1,9 @@
+/* The same stage-sized grid stays put while the laptop and its chapters change. */
+.rev .stage{background:#08090b;background-image:radial-gradient(ellipse at 65% 61%,#13141c,#08090b 69%)}
+.dimension.warp-grid{display:block;width:100%;height:100%}
+.rev .stage .bookend{background:radial-gradient(ellipse at 50% 56%,#11131b75 1%,#090a0d19 57%,#05050746 90%)}
+.rev .stage .shared-shell .mac-lid{background:linear-gradient(149deg,#17192299,#11121970 64%,#0c0d1280)}
+.rev .stage .chapter-bay{background:#11131a25}
+.rev .stage .chapter-layer{background:linear-gradient(126deg,#282a3559,#191b2434 46%,#12131a30)}
+.rev .stage .chapter-layer.chapter-6{background:radial-gradient(ellipse at 50% 65%,#28243c60,#14151c27 71%)}
+.rev .stage :is(.chapter-body-0,.chapter-body-3,.chapter-body-4,.chapter-body-5){background:transparent}

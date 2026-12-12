@@ -1,0 +1,45 @@
+@font-face{font-family:'Quote Lobster';src:url('/fonts/lobster-quote.woff') format('woff');font-display:swap}
+@font-face{font-family:'Quote Script';src:url('/fonts/greatvibes-quote.woff') format('woff');font-display:swap}
+.warp-tunnel{position:absolute;inset:0;z-index:8;width:100%;height:100%;pointer-events:none;opacity:0}
+[data-warp-transition=true] .chapter-1[data-exiting=true] .chapter-body{transform-origin:53% 48%;animation:warp-departure .42s cubic-bezier(.3,.1,.8,.8) both}
+[data-warp-transition=true] .chapter-6:not([data-exiting=true]) .chapter-body{animation:warp-arrival 1.3s cubic-bezier(.22,.59,.28,1) both;pointer-events:none}
+@keyframes warp-departure{to{transform:scale(1.16);filter:blur(6px)}}
+@keyframes warp-arrival{0%,55%{opacity:0;transform:scale(.95);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+.chapter-1 .chapter-copy .about-bio{max-width:36ch;margin-bottom:.55em}
+.about-foundations{color:#e0e1ec;max-width:35ch;line-height:1.38;font-size:clamp(.8rem,1.35vw,.95rem);margin:0 0 .9rem}
+.warp-action{position:relative;display:inline-flex;align-items:center;gap:.65em;min-height:44px;padding:0 12px;border:1px solid #6d749d;border-radius:10px;background:#232637;color:#f0efff;font:600 .82rem system-ui;pointer-events:auto;cursor:pointer}
+.warp-action:hover,.warp-action:focus-visible{background:#353956}
+.kinetic-quote{position:relative;min-width:0}
+.chapter-body-2 .chapter-copy .kinetic-quote h2{position:relative;max-width:none;font-size:clamp(32px,5.05vw,66px);height:3.09em;line-height:1.03;margin-bottom:0;letter-spacing:-.062em}
+.kinetic-stage{position:absolute;inset:-.08em 0;overflow:hidden;isolation:isolate;color:#f7f7f9}
+.quote-assembled,.quote-moving{position:absolute;inset:.08em 0;display:grid;grid-template-rows:repeat(3,1fr);overflow:visible}
+.quote-moving{opacity:0;pointer-events:none}
+.quote-row{display:flex;align-items:baseline;gap:.19em;white-space:nowrap}
+.quote-word{display:inline-block;line-height:1;flex:none}
+.quote-strong{font-family:Arial,Helvetica,sans-serif;font-weight:800}
+.quote-handwritten{font-family:'Portfolio Script',cursive;font-weight:400;letter-spacing:0}
+.quote-lobster{font-family:'Quote Lobster',cursive;font-weight:400;font-size:.94em;letter-spacing:-.025em}
+.quote-serif{font:italic 600 .78em/1 Georgia,serif;letter-spacing:-.045em}
+.quote-script{font-family:'Quote Script',cursive;font-weight:400;font-size:1.03em;letter-spacing:0}
+.quote-mono{font-family:'Courier New',monospace;font-weight:700;font-size:.75em;letter-spacing:-.055em}
+.quote-glyph{display:inline-block;transform-origin:50% 58%}
+.quote-toggle{position:absolute;right:0;bottom:0;z-index:1;width:44px;height:44px;display:grid;place-items:center;border:1px solid #a5a7b9;background:#202230;border-radius:10px;color:#fff;font:600 .78rem system-ui;cursor:pointer}
+.quote-toggle:hover,.quote-toggle:focus-visible{background:#40445a}
+.kinetic-quote[data-paused=true] .quote-moving{opacity:0!important}
+.kinetic-quote[data-paused=true] .quote-assembled{opacity:1!important}
+@media(max-width:760px){
+ .chapter-body-2 .chapter-copy .kinetic-quote h2{font-size:clamp(27px,7.8vw,49px)}
+}
+@media(max-width:380px){
+ .chapter-1 .chapter-copy .about-bio{font-size:.85rem;margin-block:5px}
+ .about-foundations{font-size:.75rem;margin-bottom:6px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .chapter-body-2 .chapter-copy .kinetic-quote h2{font-size:clamp(25px,8.7svh,40px)}
+ .chapter-1 .chapter-copy .about-bio,.about-foundations{font-size:.79rem;margin-block:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .quote-toggle,.warp-tunnel,.quote-moving{display:none}
+ .kinetic-quote .quote-assembled{opacity:1!important}
+ [data-warp-transition=true] .chapter-layer .chapter-body{animation:none;pointer-events:auto}
+}
